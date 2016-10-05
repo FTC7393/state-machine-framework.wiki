@@ -1,4 +1,4 @@
-AbstractState: A robust framework fit for most states
+## AbstractState: A robust framework fit for most states
 ```java
 public abstract class AbstractState implements State {
    private final List<Transition> transitions;
