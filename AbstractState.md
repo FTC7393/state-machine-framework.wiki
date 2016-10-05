@@ -1,4 +1,5 @@
 AbstractState: A robust framework fit for most states
+```java
 public abstract class AbstractState implements State {
    private final List<Transition> transitions;
 
@@ -33,5 +34,6 @@ public abstract class AbstractState implements State {
        return null;
    }
 }
+```
 
 AbstractState provides us all of the methods needed for most of our states. We have established that all states need an “act” method, but what if the state needs a method that runs once before the main loop starts or a method that runs after the state ends? And what about moving from one state to the next? AbstractState solves these problems by creating an initialization method and dispose method, as well as automatically handling the transition from one state to the next when a specific end condition (or multiple end conditions) are met. 
