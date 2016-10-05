@@ -1,4 +1,4 @@
-StateMachineBuilder: Putting it all together
+## StateMachineBuilder: Putting it all together
 This is a simplified version of our StateMachineBuilder class. This class is responsible for managing the linkage of the states. It stores a map of the names of the states and the state itself. It also includes convenience methods to easily add pre-defined states to the state machine, reducing the complexity of adding states. When all the states are done being added, the build method is called, which returns a StateMachine object. That object has an act() method which performs the actions defined by the states.
 
 ```java
