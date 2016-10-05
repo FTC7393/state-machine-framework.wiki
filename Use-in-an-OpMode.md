@@ -1,4 +1,4 @@
-OpModes: The top level of our state machine design
+## OpModes: The top level of our state machine design
 The following is a simple OpMode that demonstrates the use of the state machine builder. This OpMode is very simple; our actual autonomous program is about 10 times longer.
 ```java
 public class OffenseOp extends OpMode {
