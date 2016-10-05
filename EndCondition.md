@@ -1,4 +1,4 @@
-EndCondition: Conditional statements in a linear design
+## EndCondition: Conditional statements in a linear design
 ```java
 public interface EndCondition {
    void init();
