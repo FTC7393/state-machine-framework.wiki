@@ -1,4 +1,4 @@
-The State Interface: A simple interface for all states
+## The State Interface: A simple interface for all states
 
 ```java
 public interface State {
