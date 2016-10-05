@@ -1,4 +1,4 @@
-EndConditions: Storage of multiple end conditions for easy reference
+## EndConditions: Storage of multiple end conditions for easy reference
 ```java
 public class EndConditions {
 
