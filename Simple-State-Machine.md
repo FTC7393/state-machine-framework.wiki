@@ -10,7 +10,7 @@ Let's say you have a state machine drawing that looks like this:
 To create a state machine based on this diagram, first create an enum that implements [[StateName|The State Interface]] with your list of states:
 
 ```java
-enum s implements StateName {
+enum S implements StateName {
     WAIT,
     STOP
 };
@@ -18,16 +18,16 @@ enum s implements StateName {
 
 Then create a [[StateMachineBuilder]], giving it the state to start with:
 ```java
-StateMachineBuilder b = new StateMachineBuilder(s.WAIT);
+StateMachineBuilder b = new StateMachineBuilder(S.WAIT);
 ```
 
 Add all the states to the builder:
 ```java
 //add a wait state named WAIT for 1000 milliseconds, then go to the state named STOP
-b.addWait(s.WAIT, 1000, s.STOP);
+b.addWait(S.WAIT, 1000, S.STOP);
 
 //add a stop state named STOP
-b.addStop(s.STOP);
+b.addStop(S.STOP);
 ```
 
 Build the state machine and save it to a variable.
