@@ -1,39 +1,90 @@
-## AbstractState: A robust framework fit for most states
+AbstractState implements [[the State interface|The State Interface]]. It provides us all of the methods needed for most of our states. We have established that all states need an “act” method, but what if the state needs a method that runs once before the main loop starts or a method that runs after the state ends? And what about moving from one state to the next? AbstractState solves these problems by creating an initialization method and dispose method, as well as automatically handling the [[Transitions]] from one state to the next when a specific [[end condition|EndCondition]] (or multiple end conditions) are met.
+See also: [[BasicAbstractState]]
+
+[ftc/electronvolts/statemachine/AbstractState.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/statemachine/AbstractState.java)
 ```java
+package ftc.electronvolts.statemachine;
+
+import java.util.List;
+
+/**
+ * This file was made by the electronVolts, FTC team 7393
+ *
+ * AbstractState is a simple state that handles transitions.
+ */
 public abstract class AbstractState implements State {
-   private final List<Transition> transitions;
+    private final List<Transition> transitions; //List of possible transitions to other states
 
-   private boolean isStarted = false;
+    private boolean isRunning = false;
+    private final StateName stateName;
 
-   AbstractState(List<Transition> transitions) {
-       this.transitions = transitions;
-   }
+    /**
+     * An abstract state must contain a list of transitions, containing end conditions and their respective states.
+     *
+     * @param stateName   the name of this state
+     * @param transitions the list of transitions
+     * @see Transition
+     */
+    public AbstractState(StateName stateName, List<Transition> transitions) {
+        this.stateName = stateName;
+        this.transitions = transitions;
+    }
 
-   abstract void init();
-   abstract void run();
-   abstract void dispose();
+    /**
+     * Implementation of the getName() method in the State interface
+     *
+     * @return the state's name for use in the builder
+     */
+    @Override
+    public StateName getName() {
+        return stateName;
+    }
 
-   @Override
-   public StateName act() {
-       if (!isStarted) {
-           init();
-           isStarted = true;\
-           for (Transition t : transitions) {
-               t.getEndCondition().init();
-           }
-       }
-       for (Transition t : transitions) {
-           if (t.getEndCondition().isDone()) {
-               dispose();
-               isStarted = false;
-//                t.getNextStateName().act();
-               return t.getNextStateName();
-           }
-       }
-       run();
-       return null;
-   }
+
+    /**
+     * Implementation of the act() method in the State interface
+     * Cycles through Transitions to run one of the next states if its EndCondition has been met
+     * Does "edge detection" on the state, running init() for the first cycle,
+     * run() for subsequent cycles, and dispose() for the last cycle.
+     *
+     * @return The name of the state to be run next cycle (returns itself if there are no state changes)
+     */
+    @Override
+    public StateName act() {
+        if (!isRunning) {
+            init();
+            isRunning = true;
+            for (Transition t : transitions) {
+                t.getEndCondition().init();
+            }
+        }
+        for (Transition t : transitions) {
+            if (t.getEndCondition().isDone()) {
+                dispose();
+                isRunning = false;
+                return t.getNextStateName();
+            }
+        }
+        run();
+        return stateName;
+    }
+
+    /**
+     * Run once when the state is initialized.
+     * This can run tasks such as starting motors.
+     */
+    public abstract void init();
+
+    /**
+     * Run every cycle after init()
+     * This can do tasks such as gyro stabilization or line following
+     */
+    public abstract void run();
+
+    /**
+     * Run once when the state is finished before the next state is initialized.
+     * This can do any cleaning up, such as stopping any started motors.
+     */
+    public abstract void dispose();
 }
 ```
-
-AbstractState provides us all of the methods needed for most of our states. We have established that all states need an “act” method, but what if the state needs a method that runs once before the main loop starts or a method that runs after the state ends? And what about moving from one state to the next? AbstractState solves these problems by creating an initialization method and dispose method, as well as automatically handling the transition from one state to the next when a specific end condition (or multiple end conditions) are met. 
