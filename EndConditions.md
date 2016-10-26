@@ -69,5 +69,8 @@ public class EndConditions {
             }
         };
     }
+
+    //...
+    //The rest are not shown here
 }
 ```
