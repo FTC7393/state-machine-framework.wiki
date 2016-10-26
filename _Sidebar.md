@@ -6,5 +6,5 @@ This guide will walk you through the basics of creating state machines using the
 2. [[The State Interface]]
 3. [[Simple State Machine]]
 4. [[Custom States]]
-5. [[Custom StateMachineBuilder]]
-6. [[Custom EndConditions]]
+5. [[Custom EndConditions]]
+6. [[Custom StateMachineBuilder]]
