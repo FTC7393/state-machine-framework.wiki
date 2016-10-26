@@ -4,6 +4,7 @@ Note: most of the features are undocumented.
 * [[The State Interface]]
 * [[states with built-in end conditions|BasicAbstractState]]
 * [[separate end conditions|EndCondition]]
+* [[linking end conditions with next states|Transition]]
 * [[states with flexible end conditions|AbstractState]]
 * [[factory class for states|States]]
 * [[factory class for end conditions|EndConditions]]
