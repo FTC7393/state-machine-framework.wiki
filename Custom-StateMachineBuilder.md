@@ -46,3 +46,5 @@ public class MyStateMachineBuilder extends StateMachineBuilder {
 }
 
 ```
+
+The next step is to create [[Custom EndConditions]].
