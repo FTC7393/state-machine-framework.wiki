@@ -26,7 +26,7 @@ Note: The documentation is incomplete and most features only have basic informat
 * [[value limiting functions|Utility]]
 * [[2-D Vectors|Vector2D]]
 * [[3-D Vectors|Vector3D]]
-* [[passing results|ResultReceiver]]
+* [[passing results between threads|ResultReceiver]]
 * [[dead-zone interface and factory class|DeadZone]]
 * [[PID controller|PIDController]]
 
