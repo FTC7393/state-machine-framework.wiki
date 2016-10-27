@@ -1,6 +1,7 @@
 AnalogInputScaler takes an [[InputExtractor]] of type Double, and a [[Function|Functions]] to scale the input with.
-* The update() method gets the value from the InputExtractor and feeds it through the Function
+* The update() method gets the value from the [[InputExtractor]] and feeds it through the [[Function]]
 * The getValue() method returns the scaled value as it was computed by the last call to update()
+* The getRawValue() method returns the raw value as it was retrieved by the last call to update()
 
 AnalogInputScaler also implements [[InputExtractor]]\<Double\>, which means it can be passed in to a [[Logging|Logger]] function, for example.
 
@@ -16,6 +17,7 @@ package ftc.electronvolts.util;
  * Manages the scaling of an analog input such as a joystick
  */
 public class AnalogInputScaler implements InputExtractor<Double> {
+    private double rawValue = 0;
     private double value = 0;
 
     private final InputExtractor<Double> extractor;
@@ -31,12 +33,13 @@ public class AnalogInputScaler implements InputExtractor<Double> {
     }
 
     /**
-     * updates the output value
+     * updates the output value and raw value
      *
-     * @return the value
+     * @return the scaled value
      */
     public double update() {
-        value = inputScaler.f(extractor.getValue());
+    	rawValue = extractor.getValue();
+        value = inputScaler.f(rawValue);
         return value;
     }
 
@@ -46,6 +49,13 @@ public class AnalogInputScaler implements InputExtractor<Double> {
     @Override
     public Double getValue() {
         return value;
+    }
+
+    /**
+     * @return the raw value of the input
+     */
+    public double getRawValue() {
+        return rawValue;
     }
 }
 ```
