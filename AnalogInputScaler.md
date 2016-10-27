@@ -4,6 +4,8 @@ AnalogInputScaler takes an [[InputExtractor]] of type Double, and a [[Function|F
 
 AnalogInputScaler also implements [[InputExtractor]]\<Double\>, which means it can be passed in to a [[Logging|Logger]] function, for example.
 
+See also: [[DigitalInputEdgeDetector]]
+
 [ftc/electronvolts/util/AnalogInputScaler.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/AnalogInputScaler.java)
 ```java
 package ftc.electronvolts.util;
