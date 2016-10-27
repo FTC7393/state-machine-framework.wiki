@@ -1,4 +1,4 @@
-Note: most of the features are undocumented.
+Note: The documentation is incomplete and most features only have basic information.
 
 ## Features
 * [[The State Interface]]
