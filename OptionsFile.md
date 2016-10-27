@@ -1,7 +1,9 @@
 OptionsFile is used to store values in a file and manage the conversions of those values to certain types. You can create an OptionsFile in three ways:
-* From an existing file: `OptionsFile opts = OptionsFile.fromFile(File file);`
-* From a map of String to String: `OptionsFile opts = new OptionsFile(Map<String, String> map);`
-* From thin air! `OptionsFile opts = new OptionsFile();`
+```java
+OptionsFile opts = new OptionsFile(File file); //from an existing file
+OptionsFile opts = new OptionsFile(Map<String, String> map); //from a map of String to String
+OptionsFile opts = new OptionsFile(); //from thin air!
+```
 
 Then you can add items to it:
 ```java
@@ -11,9 +13,9 @@ double height = 98.8; //inches
 boolean gender = true; //probably better to use a String as gender but this demonstrates use of Boolean
 
 opts.add("name", name);
-opts.add("age", String.valueOf(age));
-opts.add("height", String.valueOf(height));
-opts.add("gender", String.valueOf(gender));
+opts.add("age", age);
+opts.add("height", height);
+opts.add("gender", gender);
 ```
 
 Or get items from it:
@@ -82,10 +84,10 @@ public class OptionsFile {
      * @param file the file to read from
      * @return the OptionsFile
      */
-    public static OptionsFile fromFile(File file) {
+    public OptionsFile(File file) {
+        values = new HashMap<>();
         try {
             BufferedReader br = new BufferedReader(new FileReader(file));
-            Map<String, String> newvalues = new HashMap<>();
             try {
                 String line;
                 while ((line = br.readLine()) != null) {
@@ -93,7 +95,7 @@ public class OptionsFile {
                         String[] elements = line.split("=");
                         String key = elements[0].trim();
                         String value = elements[1].trim();
-                        newvalues.put(key, value);
+                        values.put(key, value);
                     } catch (IndexOutOfBoundsException e) {
                         e.printStackTrace();
                     }
@@ -107,9 +109,8 @@ public class OptionsFile {
                     e.printStackTrace();
                 }
             }
-            return new OptionsFile(newvalues);
         } catch (FileNotFoundException e1) {
-            return new OptionsFile();
+            e1.printStackTrace();
         }
     }
 
@@ -124,12 +125,52 @@ public class OptionsFile {
      * add a value to the map
      *
      * @param tag   the name of the value
-     * @param value the value
+     * @param value the value (a String)
      */
     public void add(String tag, String value) {
         values.put(tag, value);
     }
 
+    /**
+     * add a value to the map
+     *
+     * @param tag   the name of the value
+     * @param value the value (any Object)
+     */
+    public void add(String tag, Object value) {
+        values.put(tag, value.toString());
+    }
+
+    /**
+     * add a value to the map
+     *
+     * @param tag   the name of the value
+     * @param value the value (an int)
+     */
+    public void add(String tag, int value) {
+        values.put(tag, String.valueOf(value));
+    }
+
+    /**
+     * add a value to the map
+     *
+     * @param tag   the name of the value
+     * @param value the value (a double)
+     */
+    public void add(String tag, double value) {
+        values.put(tag, String.valueOf(value));
+    }
+
+    /**
+     * add a value to the map
+     *
+     * @param tag   the name of the value
+     * @param value the value (a boolean)
+     */
+    public void add(String tag, boolean value) {
+        values.put(tag, String.valueOf(value));
+    }
+    
     /**
      * Get the value as a String
      *
