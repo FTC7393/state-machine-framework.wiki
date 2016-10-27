@@ -6,6 +6,9 @@ There are several useful methods available:
 * getTimeLeft() returns the time until the match is over
 * isMatchOver() returns true if the match is over
 * isMatchJustOver() returns true the first time the match is over when it is called
+* getMatchLengthMillis() returns the length of the match in milliseconds
+* getStartTime() returns the time the start() method was called
+* getNow() returns the last time update() was called
 
 [ftc/electronvolts/util/MatchTimer.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/MatchTimer.java)
 ```java
@@ -18,7 +21,7 @@ package ftc.electronvolts.util;
  */
 public class MatchTimer {
     private final long matchLengthMillis;
-    private long startTime, previousTime, deltaTime, now;
+    private long startTime, deltaTime, now;
     private boolean hasStopped = false;
 
     /**
@@ -35,7 +38,10 @@ public class MatchTimer {
      */
     public void start() {
         startTime = System.currentTimeMillis();
-        previousTime = startTime;
+        now = startTime;
+        deltaTime = 0;
+        
+        hasStopped = false;
     }
 
     /**
@@ -44,6 +50,7 @@ public class MatchTimer {
      * @return the time between the last call of update() and now
      */
     public long update() {
+    	long previousTime = now;
         now = System.currentTimeMillis();
         deltaTime = now - previousTime;
         previousTime = now;
@@ -74,7 +81,7 @@ public class MatchTimer {
      * @return the time left in a match
      */
     public long getTimeLeft() {
-        return matchLengthMillis - (now - startTime);
+        return matchLengthMillis - getElapsedTime();
     }
 
     /**
@@ -90,11 +97,32 @@ public class MatchTimer {
      * @return if this is the first loop that the match has been over
      */
     public boolean isMatchJustOver() {
-        if (matchLengthMillis >= 0 && now - startTime >= matchLengthMillis && !hasStopped) {
+        if (isMatchOver() && !hasStopped) {
             hasStopped = true;
             return true;
         }
         return false;
+    }
+
+    /**
+     * @return the length of the match in milliseconds
+     */
+    public long getMatchLengthMillis() {
+        return matchLengthMillis;
+    }
+
+    /**
+     * @return the time the match started in milliseconds
+     */
+    public long getStartTime() {
+        return startTime;
+    }
+
+    /**
+     * @return the time of the last call to update()
+     */
+    public long getNow() {
+        return now;
     }
 }
 ```
