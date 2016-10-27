@@ -16,6 +16,7 @@ And a static method to find the signed separation between vectors.
 ```java
 public static Angle signedAngularSeparation(Vector2D ref, Vector2D vector)
 ```
+signedAngularSeparation can be very useful when dealing with a gyro sensor that can wrap around from 360 to 0. It returns an [[Angle]] object.
 
 [ftc/electronvolts/util/Vector2D.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/Vector2D.java)
 ```java
