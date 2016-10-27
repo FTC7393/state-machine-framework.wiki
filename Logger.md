@@ -1,9 +1,9 @@
 Logger logs values in a text file with columns separated by tabs.
 
 When you create it, you pass in:
-* The directory to put the file in
-* The file's name
-* The file's extension (e.g. `.txt`)
+* The directory to put the file in (e.g. `"/"`)
+* The file's name (e.g. `"log"`)
+* The file's extension (e.g. `".txt"`)
 * A list of the column titles to be put at the top of the file
 * A list of [[InputExtractor]]s of any type, one for each column
 
@@ -12,8 +12,6 @@ When the start() method is called, a file is created named `<filename><timestamp
 When the act() method is called, the InputExtractors are read, connected with tabs, and written to a new line in the file.
 
 When the stop() method is called, the file is closed.
-
-
 
 [ftc/electronvolts/util/Logger.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/Logger.java)
 ```java
@@ -52,10 +50,11 @@ public class Logger {
         this.directory = directory;
         this.fileName = fileName;
         this.fileExtension = fileExtension;
-        titles = "time";
+        StringBuilder sb = new StringBuilder("time");
         for (String name : inputNames) {
-            titles = titles + "\t" + name;
+            sb.append("\t").append(name);
         }
+        titles = sb.append("\n").toString();
         this.inputs = inputs;
     }
 
@@ -73,7 +72,7 @@ public class Logger {
         try {
             fileStream = new PrintStream(new FileOutputStream(file));
 
-            fileStream.printf(titles + "\n");
+            fileStream.printf(titles);
             return true;
         } catch (IOException e) {
             return false;
@@ -87,11 +86,11 @@ public class Logger {
     public void act() {
         long now = System.currentTimeMillis();
         if (fileStream != null) {
-            String line = String.valueOf(now - logStart);
+            StringBuilder line = new StringBuilder(String.valueOf(now - logStart));
             for (InputExtractor<?> input : inputs) {
-                line += String.valueOf(input.getValue());
+                line.append("\t").append(input.getValue());
             }
-            fileStream.printf(line + "\n");
+            fileStream.printf(line.append("\n").toString());
         }
     }
 
