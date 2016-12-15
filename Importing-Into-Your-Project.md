@@ -4,4 +4,4 @@ Using the state machine framework in the your project is extremely simple!
 2. Add the file to the gradle build dependencies (inside  _build.gradle_ in the 'dependencies' section): `compile files('libs/state-machine-framework-<latest version>.jar')`
 3. Rebuild the gradle project.
 
-To get started on using the framework, you can see [[The State Interface]] page.
+To get started on using the framework, you can see the page for the [[State]] interface.
