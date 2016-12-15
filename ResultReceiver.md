@@ -7,7 +7,7 @@ package ftc.electronvolts.util;
 /**
  * This file was made by the electronVolts, FTC team 7393
  *
- * Used to trasmit information between threads
+ * Used to transmit information between threads
  */
 public interface ResultReceiver<T> {
     /**
@@ -37,7 +37,6 @@ BasicResultReceiver is the simplest implementation of the ResultReceiver interfa
 [ftc/electronvolts/util/BasicResultReceiver.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/BasicResultReceiver.java)
 ```java
 package ftc.electronvolts.util;
-
 
 /**
  * This file was made by the electronVolts, FTC team 7393
