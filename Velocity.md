@@ -1,4 +1,4 @@
-[[Angle]] | [[Distance]] | [[Time]] | **Velocity**
+[[Angle]] | [[Distance]] | [[Time]] | **Velocity** | [[AngularVelocity]]
 ***
 **Units: meters, (kilo|centi|milli|micro|nano)meters, feet, inches, yards, miles, nautical miles _PER_ second, (nano|micro|milli)second, minute, hour, day, week, month, year**
 
