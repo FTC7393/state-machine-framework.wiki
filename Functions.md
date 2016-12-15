@@ -1,6 +1,6 @@
 Functions in the state-machine-framework are defined as interfaces. The interface has one method, `double f(double x)`, that defines the input and output of the function. Functions are used in [[AnalogInputScaler]] to scale inputs such as joystick values.
 
-[https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/Function.java](ftc/electronvolts/util/Function.java)
+[ftc/electronvolts/util/Function.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/Function.java)
 ```java
 package ftc.electronvolts.util;
 
@@ -16,7 +16,7 @@ public interface Function {
 
 To create Function implementations easily, use the Functions factory class. It has methods for creating Function objects that are polynomial, logarithmic, exponential, etc. Note: the squared() function retains the sign so it can be used for joystick scaling.
 
-[https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/Functions.java](ftc/electronvolts/util/Functions.java)
+[ftc/electronvolts/util/Functions.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/Functions.java)
 ```java
 package ftc.electronvolts.util;
 
