@@ -6,11 +6,10 @@ The Angle class stores an angle. It can be created from any of the units above, 
 
 Angle has a few math functions: abs (absolute value), signum (returns the sign), add, subtract, multiply, and divide.
 
-[ftc/electronvolts/util/Angle.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/Angle.java)
+[ftc/electronvolts/util/units/Angle.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/units/Angle.java)
 ```java
-package ftc.electronvolts.util;
+package ftc.electronvolts.util.units;
 
-import java.util.Objects;
 
 /**
  * This file was made by the electronVolts, FTC team 7393
@@ -27,6 +26,8 @@ public class Angle {
 
     private static double DEG_PER_RAD = 1 / RAD_PER_DEG;
     private static double ROT_PER_RAD = 1 / RAD_PER_ROT;
+    
+    private static Angle zero = new Angle(0);
 
     // holds the angle's value in radians
     private final double radians;
@@ -106,27 +107,27 @@ public class Angle {
      * @return the created Angle
      */
     public static Angle zero() {
-        return new Angle(0);
+        return zero;
     }
 
-    /**
-     * custom equals() method to compare values
-     * https://www.sitepoint.com/implement-javas-equals-method-correctly/
-     */
     @Override
-    public boolean equals(Object o) {
-        // self check
-        if (this == o)
-            return true;
-        // null check
-        if (o == null)
-            return false;
-        // type check and cast
-        if (getClass() != o.getClass())
-            return false;
-        Angle angle = (Angle) o;
-        // field comparison
-        return Objects.equals(radians, angle.radians);
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        long temp;
+        temp = Double.doubleToLongBits(radians);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null) return false;
+        if (getClass() != obj.getClass()) return false;
+        Angle other = (Angle) obj;
+        if (Double.doubleToLongBits(radians) != Double.doubleToLongBits(other.radians)) return false;
+        return true;
     }
 
     /**
