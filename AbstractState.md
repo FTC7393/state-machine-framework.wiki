@@ -1,6 +1,6 @@
 We have established that all states need an "act" method, but what if the state needs a method that runs once before the main loop starts or a method that runs after the state ends? And what about moving from one state to the next?
 
-AbstractState is a more complex (than [[BasicAbstractState]]) implementation of [[the State interface|The State Interface]] that separates the State's functionality from the transitions to other states. It separates the act() method into three methods: init(), run(), and dispose().
+AbstractState is a more complex (than [[BasicAbstractState]]) implementation of the [[State]] interface that separates the State's functionality from the transitions to other states. It separates the act() method into three methods: init(), run(), and dispose().
 
 * The init() method is called the first time the state is run. You can reset values, turn on motors, etc.
 * The run() method is called every loop after init(). You can update motor powers, display values on telemetry, etc.
@@ -14,7 +14,7 @@ You can see examples of AbstractState (and [[BasicAbstractState]]) in the [[Stat
 ```java
 package ftc.electronvolts.statemachine;
 
-import java.util.List;
+import java.util.Collection;
 
 /**
  * This file was made by the electronVolts, FTC team 7393
@@ -22,19 +22,21 @@ import java.util.List;
  * AbstractState is a simple state that handles transitions.
  */
 public abstract class AbstractState implements State {
-    private final List<Transition> transitions; //List of possible transitions to other states
+    // List of possible transitions to other states
+    private final Collection<Transition> transitions;
 
     private boolean isRunning = false;
     private final StateName stateName;
 
     /**
-     * An abstract state must contain a list of transitions, containing end conditions and their respective states.
+     * An abstract state must contain a list of transitions, containing end
+     * conditions and their respective states.
      *
-     * @param stateName   the name of this state
+     * @param stateName the name of this state
      * @param transitions the list of transitions
      * @see Transition
      */
-    public AbstractState(StateName stateName, List<Transition> transitions) {
+    public AbstractState(StateName stateName, Collection<Transition> transitions) {
         this.stateName = stateName;
         this.transitions = transitions;
     }
@@ -49,14 +51,15 @@ public abstract class AbstractState implements State {
         return stateName;
     }
 
-
     /**
      * Implementation of the act() method in the State interface
-     * Cycles through Transitions to run one of the next states if its EndCondition has been met
-     * Does "edge detection" on the state, running init() for the first cycle,
-     * run() for subsequent cycles, and dispose() for the last cycle.
+     * Cycles through Transitions to run one of the next states if its
+     * EndCondition has been met. Does "edge detection" on the state, running
+     * init() for the first cycle, run() for subsequent cycles, and dispose()
+     * for the last cycle.
      *
-     * @return The name of the state to be run next cycle (returns itself if there are no state changes)
+     * @return The name of the state to be run next cycle (returns itself if
+     *         there are no state changes)
      */
     @Override
     public StateName act() {
