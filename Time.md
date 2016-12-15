@@ -1,4 +1,4 @@
-[[Angle]] | [[Distance]] | **Time** | [[Velocity]]
+[[Angle]] | [[Distance]] | **Time** | [[Velocity]] | [[AngularVelocity]]
 ***
 **Units: seconds, (nano|micro|milli)seconds, minutes, hours, days, weeks, months, years**
 
