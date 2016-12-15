@@ -1,6 +1,6 @@
 Are the values from your methods out of range?  Have you ever wanted to limit a number? The **Utility(TM)** class is for you! Limit a value before sending it to a motor or servo with `motorLimit(v)` and `servoLimit(v)`! Limit a value to ±N with `mirrorLimit(v, N)`! Or go plain and simple with a good old `limit(v, A, B)` function. The possibilities are **limitless**!
 
-Update: Now joining us are some new methods! These methods are great for joining arrays OR lists of ANY type! Just pass in the array or list and a delimiter and you are good to go. Don't wait to sign up --  if you **join** today, you get a FREE 2-week trial -- for FREE!
+But wait -- there's more! Now **joining** us are some new methods! These methods are great for joining arrays OR lists of ANY type! Just pass in the array or list and a delimiter and you are good to go. Don't wait to sign up --  if you **join** today, you get a FREE 2-week trial -- for FREE!
 
 [ftc/electronvolts/util/Utility.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/Utility.java)
 ```java
