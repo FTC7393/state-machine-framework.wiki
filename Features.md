@@ -1,7 +1,5 @@
-Note: The documentation is incomplete and most features only have basic information.
-
 ## Features
-* [[The State Interface]]
+* [[the State interface|State]]
 * [[states with built-in end conditions|BasicAbstractState]]
 * [[separate end conditions|EndCondition]]
 * [[linking end conditions with next states|Transition]]
@@ -14,6 +12,7 @@ Note: The documentation is incomplete and most features only have basic informat
 * [[distance unit class|Distance]]
 * [[time unit class|Time]]
 * [[velocity unit class|Velocity]]
+* [[angular velocity unit class|AngularVelocity]]
 * [[InputExtractor]]
 * [[function interface and factory class|Functions]]
 * [[digital edge detection|DigitalInputEdgeDetector]]
@@ -21,6 +20,7 @@ Note: The documentation is incomplete and most features only have basic informat
 * [[file logging|Logger]]
 * [[timing a match|MatchTimer]]
 * [[storing values in a file|OptionsFile]]
+* [[adding more conversions to the OptionsFile|Converters]]
 * [[team color|TeamColor]]
 * [[simple timer|StateTimer]]
 * [[value limiting functions|Utility]]
@@ -28,7 +28,9 @@ Note: The documentation is incomplete and most features only have basic informat
 * [[3-D Vectors|Vector3D]]
 * [[passing results between threads|ResultReceiver]]
 * [[dead-zone interface and factory class|DeadZone]]
+* [[control loop interface|ControlLoop]]
 * [[PID controller|PIDController]]
+* [[proportional controller|ProportionalController]]
 
 ## Planned Features
 * [[Flying]]
