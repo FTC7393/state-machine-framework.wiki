@@ -1,4 +1,4 @@
-BasicAbstractState is a basic implementation of [[the State interface|The State Interface]] that separates the act() method into three methods: init(), isDone(), and getNextStateName().
+BasicAbstractState is a basic implementation of the [[State]] interface that separates the act() method into three methods: init(), isDone(), and getNextStateName().
 
 * The init() method is called the first time the state is run. You can reset timers, turn on motors, etc.
 * The isDone() method is called every loop after init(). You can check sensors, timers, or encoders, and return true when the state needs to exit.
