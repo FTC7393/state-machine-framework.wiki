@@ -7,7 +7,8 @@ package ftc.electronvolts.util;
 /**
  * This file was made by the electronVolts, FTC team 7393
  *
- * A class that defines a deadzone by returning a boolean as a function of a double
+ * A class that defines a deadzone by returning a boolean as a function of a
+ * double
  */
 public interface DeadZone {
     boolean isInside(double value);
@@ -20,7 +21,7 @@ DeadZones is a factory class for the DeadZone interface. It has methods that ret
 ```java
 package ftc.electronvolts.util;
 
-import java.util.List;
+import java.util.Collection;
 
 /**
  * This file was made by the electronVolts, FTC team 7393
@@ -29,14 +30,14 @@ import java.util.List;
  */
 public class DeadZones {
     /**
-     * @param deadZoneList the list of DeadZones to be combined
+     * @param deadZones the list of DeadZones to be combined
      * @return the composite DeadZone
      */
-    public static DeadZone any(final List<DeadZone> deadZoneList) {
+    public static DeadZone any(final Collection<DeadZone> deadZones) {
         return new DeadZone() {
             @Override
             public boolean isInside(double value) {
-                for (DeadZone deadZone : deadZoneList) {
+                for (DeadZone deadZone : deadZones) {
                     if (deadZone.isInside(value)) {
                         return true;
                     }
@@ -47,14 +48,14 @@ public class DeadZones {
     }
 
     /**
-     * @param deadZoneList the list of DeadZones to be combined
+     * @param deadZones the list of DeadZones to be combined
      * @return the composite DeadZone
      */
-    public static DeadZone all(final List<DeadZone> deadZoneList) {
+    public static DeadZone all(final Collection<DeadZone> deadZones) {
         return new DeadZone() {
             @Override
             public boolean isInside(double value) {
-                for (DeadZone deadZone : deadZoneList) {
+                for (DeadZone deadZone : deadZones) {
                     if (!deadZone.isInside(value)) {
                         return false;
                     }
@@ -114,7 +115,7 @@ public class DeadZones {
      * center is usually zero so that the deadzone is +/-delta
      *
      * @param center the center of the deadzone
-     * @param delta  the delta on either side of the deadzone
+     * @param delta the delta on either side of the deadzone
      * @return the DeadZone
      */
     public static DeadZone deltaDeadZone(double center, double delta) {
