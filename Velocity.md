@@ -6,11 +6,10 @@ The Velocity class stores an amount of velocity. It can be created from a [[Dist
 
 Velocity has a few math functions: abs (absolute value), signum (returns the sign), add, subtract, multiply, and divide.
 
-[ftc/electronvolts/util/Velocity.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/Velocity.java)
+[ftc/electronvolts/util/units/Velocity.java](https://github.com/FTC7393/state-machine-framework/blob/master/src/ftc/electronvolts/util/units/Velocity.java)
 ```java
-package ftc.electronvolts.util;
+package ftc.electronvolts.util.units;
 
-import java.util.Objects;
 
 /**
  * This file was made by the electronVolts, FTC team 7393
@@ -18,16 +17,36 @@ import java.util.Objects;
  */
 
 public class Velocity {
+    private static final Velocity zero = new Velocity(Distance.zero());
+    
     private final Distance distance;
     private final Time time;
 
+    /**
+     * Distance per Time
+     * 
+     * @param distance the Distance object
+     * @param time the Time object
+     */
     public Velocity(Distance distance, Time time) {
         this.distance = distance;
         this.time = time;
     }
 
+    /**
+     * Distance per 1 second
+     * 
+     * @param distance the Distance object
+     */
+    private Velocity(Distance distance) {
+        this(distance, Time.fromSeconds(1));
+    }
+
+    /**
+     * @return a Velocity with a value of 0
+     */
     public static Velocity zero() {
-        return new Velocity(Distance.zero(), Time.fromSeconds(1));
+        return zero;
     }
 
     public Distance getDistance(Time time) {
@@ -38,6 +57,11 @@ public class Velocity {
     public Time getTime(Distance distance) {
         // time = distance / velocity
         return Time.fromSeconds(distance.meters() / metersPerSecond());
+    }
+
+    public AngularVelocity getAngularVelocity(Distance radius) {
+        //angular velocity = velocity / radius
+        return new AngularVelocity(Angle.fromRadians(metersPerSecond() / radius.meters()), Time.fromSeconds(1));
     }
 
     public Velocity abs() {
@@ -56,7 +80,7 @@ public class Velocity {
      * @return the resulting Velocity
      */
     public static Velocity add(Velocity velocity1, Velocity velocity2) {
-        return new Velocity(Distance.fromMeters(velocity1.metersPerSecond() + velocity2.metersPerSecond()), Time.fromSeconds(1));
+        return new Velocity(Distance.fromMeters(velocity1.metersPerSecond() + velocity2.metersPerSecond()));
     }
 
     /**
@@ -67,7 +91,7 @@ public class Velocity {
      * @return the resulting Velocity
      */
     public static Velocity subtract(Velocity velocity1, Velocity velocity2) {
-        return new Velocity(Distance.fromMeters(velocity1.metersPerSecond() - velocity2.metersPerSecond()), Time.fromSeconds(1));
+        return new Velocity(Distance.fromMeters(velocity1.metersPerSecond() - velocity2.metersPerSecond()));
     }
 
     /**
@@ -77,8 +101,8 @@ public class Velocity {
      * @param number the number to multiply by
      * @return the resulting Velocity
      */
-    public static Velocity multiply(Velocity velocity1, double number) {
-        return new Velocity(Distance.fromMeters(velocity1.metersPerSecond() * number), Time.fromSeconds(1));
+    public static Velocity multiply(Velocity velocity, double number) {
+        return new Velocity(Distance.fromMeters(velocity.metersPerSecond() * number));
     }
 
     /**
@@ -88,25 +112,28 @@ public class Velocity {
      * @param number the number to divide by
      * @return the resulting Velocity
      */
-    public static Velocity divide(Velocity velocity1, double number) {
-        return new Velocity(Distance.fromMeters(velocity1.metersPerSecond() * number), Time.fromSeconds(1));
+    public static Velocity divide(Velocity velocity, double number) {
+        return new Velocity(Distance.fromMeters(velocity.metersPerSecond() * number));
     }
 
-    /**
-     * custom equals() method to compare values
-     * https://www.sitepoint.com/implement-javas-equals-method-correctly/
-     */
     @Override
-    public boolean equals(Object o) {
-        // self check
-        if (this == o) return true;
-        // null check
-        if (o == null) return false;
-        // type check and cast
-        if (getClass() != o.getClass()) return false;
-        Velocity velocity = (Velocity) o;
-        // field comparison
-        return Objects.equals(metersPerSecond(), velocity.metersPerSecond());
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        long temp;
+        temp = Double.doubleToLongBits(metersPerSecond());
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null) return false;
+        if (getClass() != obj.getClass()) return false;
+        Velocity other = (Velocity) obj;
+        if (Double.doubleToLongBits(metersPerSecond()) != Double.doubleToLongBits(other.metersPerSecond())) return false;
+        return true;
     }
 
     // get velocity in various units
@@ -126,7 +153,7 @@ public class Velocity {
         return distance.meters() / time.seconds();
     }
 
-    public double metersPerMin() {
+    public double metersPerMinute() {
         return distance.meters() / time.minutes();
     }
 
@@ -166,7 +193,7 @@ public class Velocity {
         return distance.kilometers() / time.seconds();
     }
 
-    public double kilometersPerMin() {
+    public double kilometersPerMinute() {
         return distance.kilometers() / time.minutes();
     }
 
@@ -206,7 +233,7 @@ public class Velocity {
         return distance.centimeters() / time.seconds();
     }
 
-    public double centimetersPerMin() {
+    public double centimetersPerMinute() {
         return distance.centimeters() / time.minutes();
     }
 
@@ -246,7 +273,7 @@ public class Velocity {
         return distance.millimeters() / time.seconds();
     }
 
-    public double millimetersPerMin() {
+    public double millimetersPerMinute() {
         return distance.millimeters() / time.minutes();
     }
 
@@ -286,7 +313,7 @@ public class Velocity {
         return distance.micrometers() / time.seconds();
     }
 
-    public double micrometersPerMin() {
+    public double micrometersPerMinute() {
         return distance.micrometers() / time.minutes();
     }
 
@@ -326,7 +353,7 @@ public class Velocity {
         return distance.nanometers() / time.seconds();
     }
 
-    public double nanometersPerMin() {
+    public double nanometersPerMinute() {
         return distance.nanometers() / time.minutes();
     }
 
@@ -366,7 +393,7 @@ public class Velocity {
         return distance.feet() / time.seconds();
     }
 
-    public double feetPerMin() {
+    public double feetPerMinunte() {
         return distance.feet() / time.minutes();
     }
 
@@ -406,7 +433,7 @@ public class Velocity {
         return distance.inches() / time.seconds();
     }
 
-    public double inchesPerMin() {
+    public double inchesPerMinute() {
         return distance.inches() / time.minutes();
     }
 
@@ -446,7 +473,7 @@ public class Velocity {
         return distance.yards() / time.seconds();
     }
 
-    public double yardsPerMin() {
+    public double yardsPerMinute() {
         return distance.yards() / time.minutes();
     }
 
@@ -486,7 +513,7 @@ public class Velocity {
         return distance.miles() / time.seconds();
     }
 
-    public double milesPerMin() {
+    public double milesPerMinute() {
         return distance.miles() / time.minutes();
     }
 
@@ -526,7 +553,7 @@ public class Velocity {
         return distance.nauticalMiles() / time.seconds();
     }
 
-    public double nauticalMilesPerMin() {
+    public double nauticalMilesPerMinute() {
         return distance.nauticalMiles() / time.minutes();
     }
 
