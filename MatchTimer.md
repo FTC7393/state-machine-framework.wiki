@@ -14,6 +14,8 @@ There are several useful methods available:
 ```java
 package ftc.electronvolts.util;
 
+import ftc.electronvolts.util.units.Time;
+
 /**
  * This file was made by the electronVolts, FTC team 7393
  *
@@ -27,10 +29,19 @@ public class MatchTimer {
     /**
      * The match-timer needs to know how long the match will last.
      *
-     * @param matchLengthMillis the length of the match. If negative, the match continues indefinitely
+     * @param matchLengthMillis the length of the match. If negative, the match
+     *            continues indefinitely
      */
     public MatchTimer(long matchLengthMillis) {
         this.matchLengthMillis = matchLengthMillis;
+    }
+
+    public MatchTimer(Time matchLength) {
+        if (matchLength == null) {
+            this.matchLengthMillis = -1;
+        } else {
+            this.matchLengthMillis = (long) matchLength.milliseconds();
+        }
     }
 
     /**
@@ -40,7 +51,7 @@ public class MatchTimer {
         startTime = System.currentTimeMillis();
         now = startTime;
         deltaTime = 0;
-        
+
         hasStopped = false;
     }
 
@@ -50,7 +61,7 @@ public class MatchTimer {
      * @return the time between the last call of update() and now
      */
     public long update() {
-    	long previousTime = now;
+        long previousTime = now;
         now = System.currentTimeMillis();
         deltaTime = now - previousTime;
         previousTime = now;
