@@ -1,4 +1,4 @@
-**Angle** | [[Distance]] | [[Time]] | [[Velocity]]
+**Angle** | [[Distance]] | [[Time]] | [[Velocity]] | [[AngularVelocity]]
 ***
 **Units: radians, degrees, rotations**
 
