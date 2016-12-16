@@ -2,7 +2,7 @@
 * [[the State interface|State]]
 * [[states with built-in end conditions|BasicAbstractState]]
 * [[separate end conditions|EndCondition]]
-* [[linking end conditions with next states|Transition]]
+* [[linking end conditions with next states|StateMap]]
 * [[states with flexible end conditions|AbstractState]]
 * [[factory class for states|States]]
 * [[factory class for end conditions|EndConditions]]
