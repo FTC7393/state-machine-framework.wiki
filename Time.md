@@ -1,5 +1,7 @@
 [[Angle]] | [[Distance]] | **Time** | [[Velocity]] | [[AngularVelocity]]
+
 ***
+
 **Units: seconds, (nano|micro|milli)seconds, minutes, hours, days, weeks, months, years**
 
 The Time class stores an amount of Time. It can be created from any of the units above, and you can get the value from it in any of the units above. Once the Time is created, the value cannot be changed.
