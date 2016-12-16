@@ -1,5 +1,7 @@
 **Angle** | [[Distance]] | [[Time]] | [[Velocity]] | [[AngularVelocity]]
+
 ***
+
 **Units: radians, degrees, rotations**
 
 The Angle class stores an angle. It can be created from any of the units above, and you can get the value from it in any of the units above. Once the Angle is created, the value cannot be changed.
