@@ -1,6 +1,7 @@
 InputExtractor is an interface that can be any type. It has one method, getValue(), that returns a value of that type. It is used where an input must be passed in, but that input needs to be generic.
 
 InputExtractor is used to get inputs for a variety of uses:
+
 * [[Logging|Logger]]
 * [[Digital edge detection|DigitalInputEdgeDetector]]
 * [[Analog scaling|AnalogInputScaler]]
