@@ -1,5 +1,7 @@
 [[Angle]] | **Distance** | [[Time]] | [[Velocity]] | [[AngularVelocity]]
+
 ***
+
 **Units: meters, (kilo|centi|milli|micro|nano)meters, feet, inches, yards, miles, nautical miles**
 
 The Distance class stores an amount of distance. It can be created from any of the units above, and you can get the value from it in any of the units above. Once the Distance is created, the value cannot be changed.
