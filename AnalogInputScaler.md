@@ -1,4 +1,5 @@
 AnalogInputScaler takes an [[InputExtractor]] of type Double, and a [[Function|Functions]] to scale the input with.
+
 * The update() method gets the value from the [[InputExtractor]] and feeds it through the [[Function|Functions]]
 * The getValue() method returns the scaled value as it was computed by the last call to update()
 * The getRawValue() method returns the raw value as it was retrieved by the last call to update()
