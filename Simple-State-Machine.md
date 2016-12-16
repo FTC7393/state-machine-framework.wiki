@@ -24,7 +24,7 @@ StateMachineBuilder b = new StateMachineBuilder(S.WAIT);
 Add all the states to the builder:
 ```java
 //add a wait state named WAIT for 1000 milliseconds, then go to the state named STOP
-b.addWait(S.WAIT, 1000, S.STOP);
+b.addWait(S.WAIT, S.STOP, 1000);
 
 //add a stop state named STOP
 b.addStop(S.STOP);
