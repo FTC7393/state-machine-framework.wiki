@@ -27,10 +27,11 @@ public class MyStates extends States {
     }
     
     
-    public static State telemetry(StateName stateName, List<Transition> transitions, final Telemetry telemetry, final String message, final double value){
-        return new AbstractState(stateName, transitions) {
+    public static State telemetry(Map<StateName, EndCondition> transitions, final String message, final double value) {
+        return new AbstractState(transitions) {
             @Override
-            public void init() {}
+            public void init() {
+            }
 
             @Override
             public void run() {
@@ -38,10 +39,10 @@ public class MyStates extends States {
             }
 
             @Override
-            public void dispose() {}
+            public void dispose() {
+            }
         };
     }
-}
 ```
 
 The next step is to create a [[Custom StateMachineBuilder]].
