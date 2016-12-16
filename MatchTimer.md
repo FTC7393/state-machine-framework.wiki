@@ -1,6 +1,7 @@
 MatchTimer keeps track of the current time relative to the start of a match. When you create it, you pass in the length of the match in milliseconds. Then you call the start() method when the match starts. You have to call the update() method every loop.
 
 There are several useful methods available:
+
 * getDeltaTime() returns the time since the last update()
 * getElapsedTime() returns the time since the start()
 * getTimeLeft() returns the time until the match is over
