@@ -19,8 +19,8 @@ public class MyStateMachineBuilder extends StateMachineBuilder {
         add(MyStates.calibrateGyro(stateName, gyro, nextStateName));
     }
     
-    public void addTelem(StateName stateName, Telemetry telemetry, String message, double value, List<Transition> transitions) {
-        add(MyStates.telemetry(stateName, transitions, telemetry, message, value));
+    public void addTelem(StateName stateName, String message, double value, Map<StateName, EndCondition> transitions) {
+        add(stateName, EVStates.telemetry(transitions, message, value));
     }
 }
 
@@ -40,8 +40,8 @@ public class MyStateMachineBuilder extends StateMachineBuilder {
         add(MyStates.calibrateGyro(stateName, gyro, nextStateName));
     }
     
-    public void addTelem(StateName stateName, String message, double value, List<Transition> transitions) {
-        add(MyStates.telemetry(stateName, transitions, telemetry, message, value));
+    public void addTelem(StateName stateName, String message, double value, Map<StateName, EndCondition> transitions) {
+        add(stateName, EVStates.telemetry(transitions, message, value));
     }
 }
 
