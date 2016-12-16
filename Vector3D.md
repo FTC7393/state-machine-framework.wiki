@@ -1,5 +1,7 @@
 [[Vector2D]] | Vector3D
+
 ***
+
 Vector3D stores a mathematical vector in 3 dimensions. You can create it from cartesian (x, y, z) with `new Vector3D(x, y, z)`, spherical (r, θ, φ) using `Vector3D(magnitude, theta, phi)`, or polar (r, θ) using only 2 dimensions with `Vector2D.fromPolar2D(r, theta)`, where "theta" is an [[Angle]] object.
 
 Vector3D has 6 getters:
