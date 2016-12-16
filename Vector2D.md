@@ -1,5 +1,7 @@
 Vector2D | [[Vector3D]]
+
 ***
+
 Vector2D stores a mathematical vector in 2 dimensions. You can create it from cartesian (x, y) with `new Vector2D(x, y)` or polar (r, θ) with `Vector2D.fromPolar2D(r, theta)`, where "theta" is an [[Angle]] object.
 
 Vector2D has 4 getters:
