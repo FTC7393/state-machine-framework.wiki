@@ -1,9 +1,9 @@
-Logger logs values in a text file with columns separated by tabs.
+Logger logs values in a text file with columns separated by tabs. This file can later be downloaded to your computer and read by a spreadsheet program to graph the values.
 
 When you create it, you pass in:
 
 * The file's name (e.g. `"log"`)
-* The file's extension (e.g. `".txt"`)
+* The file's extension (e.g. `".csv"`)
 * A list of `Logger.Column` objects, which contain
     * A column title to be put at the top of the file
     * An [[InputExtractor]] of any type
